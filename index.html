@@ -1,28 +1,28 @@
-<!DOCTYPE html>
-<html lang="pt-PT">
-
+<!doctype html>
+<html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>La Victime a Calimera</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Um joguinho para ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <main>
-        <h1></h1>
-
-        <p></p>
-
-        <button id="start-button">
-            Começar
-        </button>
-    </main>
-
-    <script src="script.js"></script>
-
+<div id="fotos"></div>
+<div class="sol"></div>
+<div class="mar"></div>
+<header><span id="progresso"></span><aside id="ficha" hidden></aside></header>
+<main id="ecra"></main>
+<footer>
+  <button id="player" hidden>
+    <span id="capa"></span>
+    <span class="info"><b id="faixa"></b><small id="artista"></small></span>
+    <span class="eq"><i></i><i></i><i></i></span>
+  </button>
+</footer>
+<div id="troll" role="alert" hidden></div>
+<script src="config.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

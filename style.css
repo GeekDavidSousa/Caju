@@ -1,54 +1,41 @@
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    background: #101014;
-    color: #bb6222;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    font-family: Georgia, serif;
-}
-
-main {
-    text-align: center;
-    padding: 30px;
-}
-
-h1 {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-    color: #e5c78b;
-}
-
-p {
-    font-size: 1.1rem;
-    margin-bottom: 30px;
-    color: #c5c5c5;
-}
-
-button {
-    background: #e5c78b;
-    color: #101014;
-
-    border: none;
-    padding: 14px 30px;
-
-    border-radius: 25px;
-    font-size: 1rem;
-
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover {
-    transform: scale(1.05);
-    background: #f5dfac;
-}
+:root { --noite: #24162b; --laranja: #ff7a29; --ambar: #ffc15e; --creme: #fff3e6; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { --sol: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; gap: 16px; padding: 16px;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif; color: var(--creme);
+  background: linear-gradient(#3b2049, #b8434a 55%, var(--laranja) 80%) fixed var(--noite); }
+.sol { position: fixed; z-index: -2; left: calc(50% - 100px); width: 200px; height: 200px; border-radius: 50%;
+  background: linear-gradient(#ffe29a, var(--laranja)); bottom: calc(55vh - var(--sol) * 60vh); transition: bottom 1s; }
+.mar { position: fixed; z-index: -1; inset: auto 0 0; height: 20vh; background: var(--noite); }
+header { display: flex; justify-content: space-between; align-items: flex-start; min-height: 2em; font-weight: 800; }
+#ficha { width: 190px; padding: 10px; border-radius: 10px; background: #24162be6; font-size: .75rem; font-weight: 400; }
+#ficha strong { display: block; margin-bottom: 6px; }
+.stat { display: grid; grid-template-columns: 72px 1fr 18px; gap: 6px; align-items: center; }
+.stat i { height: 7px; background: linear-gradient(90deg, var(--laranja) calc(var(--v) * 10%), #ffffff26 0); }
+.stat b { text-align: right; }
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; width: 100%; max-width: 440px; margin: auto; text-align: center; }
+h1 { font-size: clamp(1.7rem, 7vw, 2.6rem); line-height: 1.1; margin-bottom: 8px; text-wrap: balance; }
+button { font: inherit; cursor: pointer; border: 0; color: inherit; }
+button:focus-visible { outline: 3px solid var(--creme); }
+.opcao { padding: 15px; border-radius: 12px; font-size: 1.05rem; font-weight: 800; background: var(--creme); color: var(--noite); box-shadow: 0 4px 0 #24162b80; }
+.opcao:active { transform: translateY(3px); box-shadow: none; }
+.opcao:disabled { background: var(--laranja); }
+.opcao:disabled::after { content: " ✓"; }
+#player { display: flex; align-items: center; gap: 10px; width: 230px; padding: 8px; border-radius: 10px; background: #120b16; text-align: left; }
+#capa { width: 46px; height: 46px; flex: none; border-radius: 6px; background-size: cover; }
+.info { flex: 1; min-width: 0; display: grid; }
+.info * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.eq { display: flex; align-items: flex-end; gap: 2px; height: 16px; }
+.eq i { width: 3px; height: 30%; background: var(--ambar); }
+.toca .eq i { animation: eq .6s infinite alternate; }
+.toca .eq i:nth-child(2) { animation-delay: .3s; }
+@keyframes eq { to { height: 100%; } }
+#troll { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 24px; text-align: center; font-size: 2.4rem; font-weight: 800; background: var(--laranja); color: var(--noite); animation: tremer .15s 6; }
+@keyframes tremer { 50% { transform: translateX(12px); } }
+#fotos { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+#fotos img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s; }
+#fotos img.ativa { opacity: 1; }
+.fim main { flex: none; margin: auto auto 0; padding: 20px; border-radius: 14px; background: #24162bcc; }
+.fim p { white-space: pre-line; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.fim .sol, .fim .mar { display: none; }
